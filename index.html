@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steady · a treatment companion for Man Matters</title>
+<meta name="description" content="Hair treatment takes months. Checkout takes a minute. Steady covers the months in between.">
+<meta name="theme-color" content="#142D28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142D28'/%3E%3Cpath d='M12 46 C24 46 26 32 34 32 S44 18 52 18' stroke='%23C8DEA0' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#142D28; --forest:#173D30; --pine:#264036; --teal:#248F76;
+  --lime:#C8DEA0; --lime2:#D1E8A1; --cream:#F6F3EA; --paper:#FCFBF7;
+  --muted:#5C6A5C; --sage:#BCCDC0; --line:#D9DED1; --mist:#ECEFE6; --teal-soft:#E6F2EE;
+  --warn:#A6512B; --warn-soft:#F7E8DE; --alert:#9E2F2F; --alert-soft:#F6E1DE;
+  --r:16px; --r-sm:10px;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow:0 1px 2px rgba(20,45,40,.04), 0 8px 24px -12px rgba(20,45,40,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--pine);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;color:var(--pine)}
+h1{font-size:30px;line-height:1.1;font-weight:700}
+h2{font-size:20px;line-height:1.25;font-weight:700}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+em.serif,.serif em{font-style:italic}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.stack>*+*{margin-top:12px}
+.stack-lg>*+*{margin-top:20px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- shell ---------- */
+.shell{min-height:100vh;display:grid;grid-template-columns:1fr}
+.side{display:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(246,243,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.brand-name{font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1}
+.brand-sub{font-size:11px;color:var(--muted);line-height:1.2;margin-top:2px}
+.top-actions{display:flex;gap:6px}
+.icon-btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;height:34px;min-width:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:13px;font-weight:500;color:var(--pine);text-decoration:none}
+.icon-btn:hover{border-color:var(--sage)}
+main{padding:20px 16px 110px;max-width:760px;width:100%;margin:0 auto}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--ink);padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top-left-radius:20px;border-top-right-radius:20px}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--sage);text-decoration:none;font-size:10.5px;font-weight:500;padding:6px 0;border-radius:12px}
+.bottomnav a.on{color:var(--lime2)}
+.bottomnav a.on svg{stroke:var(--lime2)}
+.bottomnav svg{width:22px;height:22px;stroke:var(--sage);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.demo-bar{background:var(--lime2);color:var(--ink);font-size:13px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo-bar button{background:var(--ink);color:var(--lime2);border:0;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+@media (min-width:960px){
+  .shell{grid-template-columns:268px 1fr}
+  .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:radial-gradient(at 85% 20%, #285544 0%, transparent 55%), linear-gradient(160deg,#173D30,#142D28);color:var(--cream);padding:26px 18px}
+  .side .brand-name{color:var(--cream)}
+  .side .brand-sub{color:var(--sage)}
+  .side .brand-mark{background:rgba(200,222,160,.12)}
+  .side nav{margin-top:34px;display:flex;flex-direction:column;gap:4px}
+  .side nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--sage);text-decoration:none;font-weight:500;font-size:14.5px}
+  .side nav a:hover{background:rgba(255,255,255,.05);color:var(--cream)}
+  .side nav a.on{background:rgba(200,222,160,.12);color:var(--lime2)}
+  .side nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .side .side-foot{margin-top:auto;font-size:12px;color:var(--sage);line-height:1.5}
+  .side .side-foot a{color:var(--lime2)}
+  .side .sep{height:1px;background:rgba(188,205,192,.18);margin:14px 6px}
+  .topbar .brand{visibility:hidden}
+  .bottomnav{display:none}
+  main{padding:34px 40px 60px}
+  .topbar{padding:12px 40px}
+}
+
+/* ---------- components ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.card.tint{background:var(--teal-soft);border-color:#CFE3DC}
+.card+.card,.card+.grid2,.grid2+.card,.alerts+.card,.card+.alerts{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid2>.card{margin-top:0!important}
+#help-detail,#stop{scroll-margin-top:84px}
+@media (min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head a{font-size:13px;font-weight:600;text-decoration:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .08s ease, background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--pine);color:var(--cream)}
+.btn-primary:hover{background:var(--ink)}
+.btn-lime{background:var(--lime2);color:var(--ink)}
+.btn-lime:hover{background:var(--lime)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--pine)}
+.btn-ghost:hover{border-color:var(--sage);background:var(--paper)}
+.btn-ghost-dark{background:transparent;border-color:rgba(200,222,160,.35);color:var(--cream)}
+.btn-ghost-dark:hover{border-color:var(--lime)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-block{width:100%}
+.btn-danger{background:transparent;border-color:#E3C3BD;color:var(--alert)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--mist);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--teal-soft);color:var(--teal)}
+.pill.due{background:var(--lime2);color:var(--ink)}
+.pill.late{background:var(--warn-soft);color:var(--warn)}
+.pill.urgent{background:var(--alert-soft);color:var(--alert)}
+.pill.dark{background:rgba(200,222,160,.14);color:var(--lime2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:24px 22px 20px;color:var(--cream);background:radial-gradient(at 85% 30%, #285544 0%, transparent 60%), linear-gradient(130deg,#173D30,#142D28)}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.07;background:repeating-conic-gradient(var(--lime) 0 25%, transparent 0 50%) 0 0/34px 34px;border-radius:24px;transform:rotate(12deg)}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{color:var(--cream);margin-top:8px;font-size:34px}
+.hero h1 .serif{color:var(--lime2);font-size:1.12em}
+.hero p{color:#D9E2D4;margin-top:8px;max-width:540px}
+.weeks{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin-top:22px}
+.weeks span{height:26px;border-radius:4px;background:rgba(188,205,192,.16);position:relative}
+.weeks span.f{background:var(--lime)}
+.weeks span.f.p1{background:#9FC08C}.weeks span.f.p2{background:#B6D196}.weeks span.f.p3{background:var(--lime)}.weeks span.f.p4{background:var(--lime2)}.weeks span.f.p5{background:#E4F1C3}
+.weeks span.now{outline:2px solid var(--cream);outline-offset:1px}
+.weeks-legend{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--sage)}
+
+/* alerts */
+.alerts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--warn-soft);border:1px solid #EDD3C2;color:#5C3420;text-decoration:none}
+.alert.urgent{background:var(--alert-soft);border-color:#EBC8C2;color:#5E1E1E}
+.alert.info{background:var(--teal-soft);border-color:#CFE3DC;color:var(--pine)}
+.alert b{display:block;font-size:14px}
+.alert span{font-size:13px}
+.alert .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:6px;flex:none}
+.alert.urgent .dot{background:var(--alert)}
+.alert.info .dot{background:var(--teal)}
+.alert .go{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap;align-self:center}
+
+/* routine */
+.slot-label{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em}
+.slot-label:first-child{margin-top:0}
+.task{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;width:100%;text-align:left;transition:border-color .15s, background .15s}
+.task+.task{margin-top:8px}
+.task:hover{border-color:var(--sage)}
+.task .tick{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--sage);display:grid;place-items:center;flex:none;transition:all .15s}
+.task.on{background:var(--teal-soft);border-color:#CFE3DC}
+.task.on .tick{background:var(--teal);border-color:var(--teal)}
+.task .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.task.on .tick svg{opacity:1}
+.task .t-name{font-weight:600;font-size:14.5px}
+.task.on .t-name{color:var(--teal)}
+.task .t-hint{font-size:12.5px;color:var(--muted)}
+.streak{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:600;background:var(--mist);color:var(--muted)}
+.dots i.full{background:var(--teal);color:#fff}
+.dots i.part{background:var(--lime);color:var(--ink)}
+.dots i.miss{background:var(--warn-soft);color:var(--warn)}
+.big-num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--pine)}
+.big-num small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:6px}
+
+.mini{display:flex;flex-direction:column}
+.mini .mini-k{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mini .mini-v{font-family:var(--serif);font-size:34px;line-height:1.05;margin-top:10px}
+.mini .mini-v small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:4px}
+.mini .mini-foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+.lists{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:620px){.lists{grid-template-columns:1fr 1fr}}
+ul.clean{list-style:none;margin:8px 0 0;padding:0}
+ul.clean li{position:relative;padding-left:22px;font-size:14px;margin-top:8px}
+ul.clean li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+ul.clean.warn li::before{background:var(--warn)}
+ul.clean.lime li::before{background:var(--lime);box-shadow:0 0 0 2px var(--pine) inset}
+.tip{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--mist);font-size:13.5px}
+.tip b{color:var(--pine)}
+
+/* page header */
+.page-head{margin-bottom:20px}
+.page-head h1{margin-top:6px}
+.page-head h1 .serif{font-size:1.12em;color:var(--teal)}
+.page-head p{margin-top:8px;color:var(--muted);max-width:580px}
+
+/* timeline */
+.tl{position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-left:46px;padding-bottom:18px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--sage)}
+.tl-item.past .tl-dot{background:var(--teal);border-color:var(--teal)}
+.tl-item.now .tl-dot{background:var(--lime2);border-color:var(--pine);box-shadow:0 0 0 5px rgba(200,222,160,.45)}
+.tl-item details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tl-item.now details{border-color:var(--pine);box-shadow:var(--shadow)}
+.tl-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tl-item summary::-webkit-details-marker{display:none}
+.tl-item summary .chev{transition:transform .2s;color:var(--muted)}
+.tl-item details[open] summary .chev{transform:rotate(180deg)}
+.tl-range{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tl-body{margin-top:12px}
+
+/* choices */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--sage)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:var(--cream)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--mist);padding:4px;border-radius:12px;gap:4px}
+.seg button{border:0;background:transparent;padding:9px 8px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--pine);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.answer{margin-top:14px;padding:16px;border-radius:14px;background:var(--teal-soft);border:1px solid #CFE3DC}
+.answer.urgent{background:var(--alert-soft);border-color:#EBC8C2}
+.answer h3{margin-bottom:6px}
+.answer p+p{margin-top:8px}
+
+/* forms */
+label.f{display:block}
+label.f>span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+label.f>small{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.input,select.input,textarea.input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s}
+.input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(36,143,118,.15)}
+textarea.input{min-height:84px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:620px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.rupee{position:relative}
+.rupee::before{content:"₹";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.rupee .input{padding-left:28px}
+
+/* check-ins */
+.ci{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ci:first-child{border-top:0;padding-top:0}
+.ci:last-child{padding-bottom:0}
+.ci-badge{width:44px;height:44px;border-radius:12px;background:var(--mist);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--pine);flex:none}
+.ci-badge.done{background:var(--teal);color:#fff}
+.ci-badge.due{background:var(--lime2)}
+.ci-badge.late{background:var(--warn-soft);color:var(--warn)}
+.ci-main{flex:1;min-width:0}
+.ci-main b{font-size:14.5px}
+.ci-main p{font-size:13px;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.compare figure{margin:0}
+.compare .ph{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--mist);display:grid;place-items:center;border:1px solid var(--line)}
+.compare img{width:100%;height:100%;object-fit:cover;display:block}
+.compare figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+pre.handover{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0 0;max-height:360px;overflow:auto;color:var(--pine)}
+.advice{border-left:3px solid var(--lime);padding:2px 0 2px 12px;margin-top:12px}
+.advice .who{font-size:12.5px;color:var(--muted)}
+.advice p{font-size:14px}
+
+/* refill */
+.ring-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring .ring-c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ring-c b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;display:block}
+.ring .ring-c span{font-size:11.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.order{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.order:first-child{border-top:0;padding-top:0}
+.order-main{flex:1;min-width:0}
+.order-main b{font-size:14.5px}
+.order-main p{font-size:13px;color:var(--muted)}
+.order select{border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;font-size:12.5px}
+.inline-form{margin-top:14px;padding:16px;border-radius:14px;background:var(--mist)}
+
+/* help */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:block;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px;cursor:pointer;text-decoration:none;color:var(--pine);min-height:96px;transition:border-color .15s}
+.tile:hover{border-color:var(--sage)}
+.tile.on{border-color:var(--pine);background:#fff;box-shadow:0 0 0 1px var(--pine) inset}
+.tile .ti{font-size:22px;line-height:1}
+.tile b{display:block;font-size:14px;margin-top:10px;line-height:1.3}
+.tile span{font-size:12px;color:var(--muted)}
+.msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin-top:10px}
+.std{display:grid;gap:8px;margin-top:10px}
+.std div{display:flex;gap:10px;font-size:14px}
+.std div::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* why */
+.why-hero{border-radius:22px;padding:28px 24px;color:var(--cream);background:radial-gradient(at 85% 30%, #285544 0%, transparent 60%), linear-gradient(130deg,#173D30,#142D28)}
+.why-hero .eyebrow{color:var(--lime)}
+.why-hero h1{color:var(--cream);margin-top:10px;font-size:30px}
+.why-hero h1 .serif{color:var(--lime2);font-size:1.1em}
+.why-hero p{color:#D9E2D4;margin-top:10px}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:1fr 54px;gap:12px;align-items:center}
+.bar-row .bl{font-size:14px}
+.bar-row .track{grid-column:1/-1;height:8px;background:var(--mist);border-radius:99px;overflow:hidden;margin-top:-4px}
+.bar-row .fill{height:100%;background:var(--teal);border-radius:99px}
+.bar-row .fill.pos{background:var(--lime)}
+.bar-row .bn{font-weight:700;text-align:right;font-size:13.5px}
+.map{width:100%;border-collapse:collapse;font-size:14px}
+.map th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 10px 8px 0}
+.map td{padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+.map td a{font-weight:600;text-decoration:none;white-space:nowrap}
+.quote{font-family:var(--serif);font-size:26px;line-height:1.25;color:var(--pine)}
+.quote em{color:var(--teal)}
+.num-list{counter-reset:n;list-style:none;padding:0;margin:8px 0 0}
+.num-list li{counter-increment:n;position:relative;padding-left:34px;margin-top:12px;font-size:14px}
+.num-list li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--pine);color:var(--lime2);font-size:12px;font-weight:700;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;display:grid;grid-template-columns:1fr;background:var(--cream)}
+.w-art{position:relative;overflow:hidden;color:var(--cream);padding:28px 24px 34px;background:radial-gradient(at 80% 20%, #2C5C49 0%, transparent 55%), linear-gradient(150deg,#173D30,#142D28)}
+.w-art::after{content:"";position:absolute;right:-60px;bottom:-60px;width:280px;height:280px;opacity:.06;background:repeating-conic-gradient(var(--lime) 0 25%, transparent 0 50%) 0 0/46px 46px;transform:rotate(14deg)}
+.w-art .brand-name{color:var(--cream)}
+.w-art .brand-sub{color:var(--sage)}
+.w-art .brand-mark{background:rgba(200,222,160,.12)}
+.w-art h1{color:var(--cream);font-size:40px;margin-top:44px;line-height:1.05;max-width:520px}
+.w-art h1 .serif{color:var(--lime2);font-size:1.1em}
+.w-art p.lead{color:#D9E2D4;margin-top:16px;font-size:16px;max-width:480px}
+.w-points{margin-top:26px;display:grid;gap:10px;max-width:480px}
+.w-points div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#E4EBDF}
+.w-points i{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(200,222,160,.16);color:var(--lime2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.w-panel{padding:28px 22px 40px;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto}
+.w-panel .stack>*+*{margin-top:12px}
+.w-option{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:16px;cursor:pointer;text-decoration:none;color:var(--pine);transition:border-color .15s, transform .1s}
+.w-option:hover{border-color:var(--pine)}
+.w-option.primary{background:var(--pine);border-color:var(--pine);color:var(--cream)}
+.w-option.primary .w-o-sub{color:var(--sage)}
+.w-option .w-o-ic{width:42px;height:42px;border-radius:12px;background:var(--mist);display:grid;place-items:center;flex:none;font-size:19px}
+.w-option.primary .w-o-ic{background:rgba(200,222,160,.16)}
+.w-o-t{font-weight:700;font-size:15px}
+.w-o-sub{font-size:13px;color:var(--muted)}
+.w-option .arr{margin-left:auto;opacity:.6}
+@media (min-width:960px){
+  .welcome{grid-template-columns:1.1fr 1fr}
+  .w-art{padding:44px 56px;display:flex;flex-direction:column}
+  .w-art h1{font-size:54px;margin-top:auto}
+  .w-art .w-foot{margin-top:auto}
+  .w-panel{padding:44px 56px}
+}
+
+/* setup */
+.setup{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+.steps{display:flex;gap:6px;margin:18px 0 22px}
+.steps i{height:4px;flex:1;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--pine)}
+.routine-pick{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.routine-pick{grid-template-columns:1fr 1fr}}
+.rp{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer}
+.rp .box{width:20px;height:20px;border-radius:6px;border:1.6px solid var(--sage);flex:none;margin-top:1px;display:grid;place-items:center}
+.rp.on{border-color:var(--pine);background:var(--teal-soft)}
+.rp.on .box{background:var(--pine);border-color:var(--pine)}
+.rp .box svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.rp.on .box svg{opacity:1}
+.rp b{display:block;font-size:14px}
+.rp span{font-size:12.5px;color:var(--muted)}
+
+/* preview */
+.cost-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cost-out>div{background:var(--mist);border-radius:14px;padding:14px}
+.cost-out>div.hl{background:var(--pine);color:var(--cream)}
+.cost-out div.hl .k{color:var(--sage)}
+.cost-out .k{font-size:12px;color:var(--muted)}
+.cost-out .v{font-family:var(--serif);font-size:30px;line-height:1.1;margin-top:4px}
+.truths{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:620px){.truths{grid-template-columns:repeat(3,1fr)}}
+.truth{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.truth .n{font-family:var(--serif);font-size:38px;color:var(--teal);line-height:1}
+.truth b{display:block;margin-top:8px;font-size:14.5px}
+.truth p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,45,40,.45);z-index:50;animation:fade .2s ease}
+.sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--cream);border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@media (min-width:700px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:600px;border-radius:22px;max-height:88vh;animation:fade .2s ease}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.photo-slot{position:relative;aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--sage);background:#fff;display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden;font-size:12.5px;color:var(--muted)}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-slot .lbl{position:absolute;left:6px;bottom:6px;background:rgba(20,45,40,.72);color:var(--cream);font-size:11px;padding:2px 8px;border-radius:99px}
+.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:11px 18px;border-radius:999px;font-size:13.5px;z-index:80;box-shadow:var(--shadow);animation:fade .2s ease;max-width:90vw;text-align:center}
+@media (min-width:960px){.toast{bottom:30px}}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:14px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   PART 1 CONTENT — the research this app is built on.
+   Edit this block to update the "Why we built this" page.
+   No customer names, phone numbers or other personal details here
+   (challenge rule: none of that inside the app).
+   ===================================================================== */
+const INSIGHTS = {
+  brand: "Man Matters",
+  basis: "Part 1 research with Man Matters customers",
+  problem: "Customers are sold a 6-month treatment but supported like a one-time purchase.",
+  problemShort: "There is no managed treatment journey after checkout.",
+  liked: "The products and the app are liked. The pain shows up after the purchase, during a long treatment, when the company has to deliver on time, follow up and be honest about outcomes.",
+  patterns: [
+    { label: "Results take 4–6 months and expectations weren't set (shedding first, then slow gains)", n: 3 },
+    { label: "Continuity breaks down: a different doctor each time, missed callbacks, no plan for stopping", n: 3 },
+    { label: "Value-for-money doubts: kit cost, pack sizes, price against alternatives", n: 3 },
+    { label: "Fulfilment and refund failures: late orders, wallet-only refunds, bot-only support", n: 2 },
+    { label: "Trust and transparency gaps: label claims, batch quality, formulation changes", n: 2 },
+    { label: "Genuinely like the everyday experience: taste, scent, reminders, convenience", n: 4, positive: true }
+  ],
+  drivers: [
+    "The front end is strong: quiz, free consult, kit, app reminders. It is built to convert.",
+    "The back end is thin: delivery, refunds, doctor continuity and follow-up are run as one-off transactions, not as part of the treatment.",
+    "Hair treatment only works with months of consistency. A late kit means missed doses, no follow-up means you can't tell if it's working, and no stop plan means fear of rebound.",
+    "So operational gaps aren't just annoyances. They produce the \"no results\" outcome that customers then blame on the product."
+  ],
+  considered: [
+    { p: "Slow delivery on its own", why: "One symptom of the bigger problem. Fixing it alone doesn't help most customers." },
+    { p: "Wallet-only refunds and cancel friction", why: "Hurts only those who cancel, and it is a policy fix rather than the root cause." },
+    { p: "Product efficacy", why: "Varies by person. The same product worked for one customer; the difference was mostly consistency and support." },
+    { p: "Price and pack sizes", why: "Value complaints get louder when results are slow, so price sits downstream of the results problem." },
+    { p: "Label transparency and batch quality", why: "Real and worth fixing, but it affects fewer customers and is more of a compliance track." },
+    { p: "App bugs and promotional messages", why: "Mentioned in passing. Not what makes people leave." }
+  ],
+  whyChosen: [
+    "It explains the most: one root cause links \"no results\" to delivery, follow-up and refund complaints, covering 4 of 5 customers.",
+    "It is in the company's control: timelines, follow-ups, doctor assignment and refill logistics, unlike individual biology.",
+    "It is where the money is: high-value kit buyers churn when they stall mid-treatment.",
+    "It is the best lever on reviews: many 1-star reviews are about the experience around the product, not the formula.",
+    "It also lifts happy customers: clearer expectations and an exit plan keep them going longer."
+  ],
+  measures: [
+    "Kit refill rate at month 3 and month 6",
+    "Share of kit buyers reporting visible improvement at month 6",
+    "Fewer 1-star reviews citing delivery or support",
+    "Fewer wallet-refund complaints"
+  ]
+};
+
+/* How each finding maps to something in the app */
+const MAPPING = [
+  { need: "Expectations were never set", feature: "A week-by-week journey with \"is this normal?\" guidance, plus a before-you-buy view of the timeline and the total cost.", route: "#journey", cta: "Journey" },
+  { need: "Nobody follows up, and every doctor starts from zero", feature: "Scheduled check-ins at weeks 2, 6, 12 and 24, a progress photo log, a doctor handover summary and a log of past advice.", route: "#checkins", cta: "Check-ins" },
+  { need: "Running out mid-treatment", feature: "A refill planner that shows the reorder-by date before the pack runs out and flags orders that are late.", route: "#refills", cta: "Refills" },
+  { need: "Bots, missed calls and wallet refunds", feature: "A \"something went wrong\" flow with what to ask for and ready-to-send messages that ask for a human and a refund to the original payment method.", route: "#help", cta: "Help" },
+  { need: "Fear of rebound, no exit plan", feature: "A \"thinking of stopping?\" guide that routes the decision to a doctor, with honest facts about what stopping means.", route: "#journey/stop", cta: "Stop guide" },
+  { need: "Is it worth the money?", feature: "Cost to date, the full 6-month cost, and photos that show whether the money is doing anything.", route: "#preview", cta: "Cost view" },
+  { need: "Liked: reminders and routine", feature: "Kept and made central: a daily checklist, a streak and an adherence figure that also goes to the doctor.", route: "#today", cta: "Today" }
+];
+
+/* =====================================================================
+   TREATMENT MODEL (general information, deliberately cautious)
+   ===================================================================== */
+const PHASES = [
+  { key:"p1", from:0,   to:14,  name:"Settling in", short:"Settling in", weeks:"Weeks 1–2",
+    summary:"Right now, building the routine matters more than anything else. Nothing visible is meant to happen yet.",
+    normal:["No visible change. That's expected for months.","Mild scalp dryness or itching while your scalp adjusts.","Forgetting a step now and then while the habit forms."],
+    doctor:["Redness, rash or swelling that doesn't settle.","Dizziness, a racing heartbeat, chest pain or swollen hands or feet. Stop applying and get medical advice."],
+    tip:"Take your baseline photos now. At month 6, they're the only fair way to judge."},
+  { key:"p2", from:14,  to:70,  name:"The shedding phase", short:"Shedding", weeks:"Weeks 3–10",
+    summary:"Many people see more hair fall in these weeks. With treatments like minoxidil, early shedding is common as hair cycles, and it usually settles.",
+    normal:["More hair on the pillow or in the shower than before.","Thinning can look a little worse for a while.","Feeling like it isn't working. This is the stretch where most people quit."],
+    doctor:["Shedding still rising after about 3 months.","Sudden patches or clumps of hair loss.","Any warning sign from weeks 1–2."],
+    tip:"Don't judge by the mirror this month. Your Week 12 photos will tell you more than any bad hair day."},
+  { key:"p3", from:70,  to:112, name:"Holding steady", short:"Steady", weeks:"Weeks 11–16",
+    summary:"Shedding usually slows down. Less hair fall is the first win, and it comes before any regrowth.",
+    normal:["Hair fall back to, or below, where you started.","Still little visible regrowth.","Small day-to-day ups and downs."],
+    doctor:["Hair fall no better than when you started. Ask whether the plan should change.","Ongoing scalp irritation."],
+    tip:"Consistency now protects everything you've already put in."},
+  { key:"p4", from:112, to:168, name:"First signs", short:"First signs", weeks:"Weeks 17–24",
+    summary:"If the treatment is working for you, soft new hairs often show up around the temples and crown in this window. Progress is slow and uneven.",
+    normal:["Fine baby hairs at the hairline or crown.","Hair that feels thicker or stronger.","Progress that's easier to see in photos than in the mirror."],
+    doctor:["No change at all as month 6 approaches. Bring your photos to the review."],
+    tip:"Line up your Week 24 check-in with a doctor consult."},
+  { key:"p5", from:168, to:183, name:"Six-month review", short:"Review", weeks:"Weeks 25–26",
+    summary:"Six months is a fair point to judge. Compare your baseline and Week 24 photos with your doctor and decide together: continue, adjust, or move to maintenance.",
+    normal:["Results that are real but modest.","Wanting to stop now that you've seen progress."],
+    doctor:["Book the review consult if you haven't already."],
+    tip:"Don't stop prescription treatment on your own. Ask for a plan first."},
+  { key:"p6", from:183, to:99999, name:"Beyond six months", short:"Maintenance", weeks:"Month 7 onwards",
+    summary:"You're past the first treatment cycle. Whatever you and your doctor decided at the review (continue, adjust or maintain), keep checking in every few months.",
+    normal:["Results holding steady on a maintenance routine."],
+    doctor:["Any new increase in hair fall.","Any side effects that start late."],
+    tip:"Keep taking photos every 3 months so changes don't sneak up on you."}
+];
+
+const ITEMS = {
+  solution:{ name:"Scalp solution", hint:"Apply as prescribed, on a dry scalp", slot:"pm", freq:"daily" },
+  tablet:  { name:"Prescribed tablet", hint:"Only if your doctor prescribed one", slot:"am", freq:"daily" },
+  gummies: { name:"Hair gummies", hint:"Daily, with a meal", slot:"am", freq:"daily" },
+  serum:   { name:"Hair serum", hint:"As directed on the pack", slot:"pm", freq:"daily" },
+  shampoo: { name:"Anti-hair-fall shampoo", hint:"Wash days (every other day)", slot:"am", freq:"alt" },
+  roller:  { name:"Derma roller", hint:"Once a week, if advised", slot:"pm", freq:"weekly" }
+};
+
+const CHECKS = [
+  { id:"w0",  day:0,   label:"Baseline", short:"Base", why:"Photos and notes before anything changes. Everything is compared to this." },
+  { id:"w2",  day:14,  label:"Week 2",   short:"W2",  why:"Is the routine sticking? Any irritation?" },
+  { id:"w6",  day:42,  label:"Week 6",   short:"W6",  why:"The middle of the shedding phase, the hardest stretch. A good moment to talk to a doctor." },
+  { id:"w12", day:84,  label:"Week 12",  short:"W12", why:"Shedding should be settling. The first fair photo comparison." },
+  { id:"w24", day:168, label:"Week 24",  short:"W24", why:"Six-month review. Bring your photos to a doctor consult." }
+];
+
+const EFFECTS = [
+  { id:"itch",   label:"Scalp itching or dryness" },
+  { id:"rash",   label:"Redness or rash" },
+  { id:"flake",  label:"Flaking or dandruff" },
+  { id:"dizzy",  label:"Dizziness or fast heartbeat", urgent:true },
+  { id:"swell",  label:"Swelling of face, hands or feet", urgent:true },
+  { id:"mood",   label:"Mood or libido changes" },
+  { id:"hair",   label:"Unwanted facial or body hair" }
+];
+
+const ANGLES = [ { id:"front", label:"Front" }, { id:"crown", label:"Crown" }, { id:"temple", label:"Temples" } ];
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const KEY = "steady.v1";
+let S = load() || blank();
+let UI = { draft:null, sheet:null, stopReason:null, compareAngle:"front", showOrderForm:false, showAdviceForm:false, setupStep:1, setupDraft:null, preview:{ price:1500, months:6, consult:0 } };
+
+function blank(){ return { profile:null, log:{}, checks:{}, advice:[], orders:[], demo:false }; }
+function load(){ try{ const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ toast("Couldn't save on this device. Storage is full or blocked."); return false; } }
+
+/* ---------- dates ---------- */
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const today = () => iso(new Date());
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const diff = (a,b) => Math.round((parse(b) - parse(a)) / 86400000);
+const fmt = s => parse(s).toLocaleDateString("en-IN", { day:"numeric", month:"short" });
+const fmtY = s => parse(s).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" });
+const dow = s => parse(s).toLocaleDateString("en-IN", { weekday:"short" }).slice(0,2);
+const rel = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yesterday" : n > 0 ? `in ${n} days` : `${-n} days ago`;
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const plural = (n,w) => `${n} ${w}${n===1?"":"s"}`;
+
+/* ---------- derived ---------- */
+function phaseFor(day){ return PHASES.find(p => day >= p.from && day < p.to) || PHASES[PHASES.length-1]; }
+function ctx(){
+  const p = S.profile, t = today();
+  const raw = diff(p.startDate, t);
+  const day = Math.max(0, raw);
+  const week = Math.min(26, Math.floor(day/7) + 1);
+  return { t, raw, day, week, phase: phaseFor(day), started: raw >= 0 };
+}
+function dueItems(date){
+  const p = S.profile, d = diff(p.startDate, date);
+  if (d < 0) return [];
+  return p.routine.filter(id => { const f = ITEMS[id].freq; return f === "daily" || (f === "alt" && d % 2 === 0) || (f === "weekly" && d % 7 === 0); });
+}
+function dayState(date){
+  const due = dueItems(date); if (!due.length) return "none";
+  const log = S.log[date] || {}; const n = due.filter(i => log[i]).length;
+  return n === due.length ? "full" : n ? "part" : "miss";
+}
+function adherence(days=7){
+  let due=0, done=0;
+  for (let i=1; i<=days; i++){
+    const d = addDays(today(), -i); if (diff(S.profile.startDate, d) < 0) break;
+    const di = dueItems(d), log = S.log[d] || {};
+    due += di.length; done += di.filter(x => log[x]).length;
+  }
+  return due ? Math.round(done/due*100) : null;
+}
+function streak(){
+  let s = 0, d = today();
+  if (dayState(d) !== "full") d = addDays(d, -1);
+  while (diff(S.profile.startDate, d) >= 0 && s < 999){
+    const st = dayState(d);
+    if (st === "full") s++; else if (st !== "none") break;
+    d = addDays(d, -1);
+  }
+  return s;
+}
+function checkStatus(c){
+  const due = addDays(S.profile.startDate, c.day), t = today();
+  if (S.checks[c.id] && S.checks[c.id].done) return { s:"done", due };
+  const d = diff(due, t);
+  if (d > 3) return { s:"late", due };
+  if (d >= -2) return { s:"due", due };
+  return { s:"upcoming", due };
+}
+function nextCheck(){ return CHECKS.map(c => ({ c, ...checkStatus(c) })).find(x => x.s !== "done"); }
+function lastDoneCheck(){ return CHECKS.slice().reverse().find(c => S.checks[c.id] && S.checks[c.id].done); }
+function refill(){
+  const p = S.profile, t = today();
+  const used = Math.max(0, diff(p.packStart, t));
+  const left = p.packDays - used;
+  const runOut = addDays(p.packStart, p.packDays);
+  const reorderBy = addDays(runOut, -p.buffer);
+  const open = S.orders.filter(o => o.status === "placed" || o.status === "shipped");
+  let status = "ok";
+  if (open.length) status = "ordered";
+  else if (left <= 0) status = "out";
+  else if (diff(reorderBy, t) >= 0) status = "reorder";
+  return { left: Math.max(0,left), rawLeft:left, runOut, reorderBy, status, open };
+}
+function lateOrders(){ const t = today(); return S.orders.filter(o => (o.status==="placed"||o.status==="shipped") && diff(o.promised, t) > 0).map(o => ({ ...o, late: diff(o.promised, t) })); }
+function urgentEffects(){
+  const c = lastDoneCheck(); if (!c) return [];
+  return (S.checks[c.id].effects || []).filter(e => (EFFECTS.find(x => x.id===e)||{}).urgent);
+}
+function spent(){ const k = ctx(); const packs = Math.floor(k.day / S.profile.packDays) + 1; return packs * S.profile.monthlyPrice * (S.profile.packDays/30); }
+
+/* =====================================================================
+   ICONS
+   ===================================================================== */
+const IC = {
+  today:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>',
+  journey:'<svg viewBox="0 0 24 24"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/></svg>',
+  checkins:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13" rx="3"/><path d="M8.5 6.5l1.4-2.5h4.2l1.4 2.5"/><circle cx="12" cy="13" r="3.4"/></svg>',
+  refills:'<svg viewBox="0 0 24 24"><path d="M4 8l8-4.5L20 8v8l-8 4.5L4 16z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg>',
+  help:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6 6l3.5 3.5M18 6l-3.5 3.5M6 18l3.5-3.5M18 18l-3.5-3.5"/></svg>',
+  why:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const MARK = '<svg width="18" height="18" viewBox="0 0 64 64"><path d="M8 48 C22 48 24 32 34 32 S46 16 56 16" stroke="#C8DEA0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="56" cy="16" r="5" fill="#C8DEA0"/></svg>';
+const brand = (href="#today") => `<a class="brand" href="${href}"><span class="brand-mark">${MARK}</span><span><div class="brand-name">Steady</div><div class="brand-sub">for Man Matters</div></span></a>`;
+
+/* =====================================================================
+   ROUTER / RENDER
+   ===================================================================== */
+const NAV = [ ["today","Today"], ["journey","Journey"], ["checkins","Check-ins"], ["refills","Refills"], ["help","Help"] ];
+function route(){ const h = (location.hash || "#").slice(1); const [r, arg] = h.split("/"); return { r: r || "", arg }; }
+
+function render(){
+  const { r, arg } = route();
+  const app = document.getElementById("app");
+  const open = ["", "welcome", "setup", "preview", "why"];
+  if (!S.profile && !open.includes(r)) { location.replace("#welcome"); return; }
+  if (r === "" ) { location.replace(S.profile ? "#today" : "#welcome"); return; }
+  if (r === "welcome") { app.innerHTML = vWelcome(); return after(); }
+  if (r === "setup") { app.innerHTML = vSetup(); return after(); }
+  const pages = { today:vToday, journey:vJourney, checkins:vCheckins, refills:vRefills, help:vHelp, why:vWhy, preview:vPreview, settings:vSettings };
+  const page = pages[r] || vToday;
+  app.innerHTML = shell(r, page(arg));
+  after();
+}
+function after(){
+  const sh = document.getElementById("sheet-root");
+  if (UI.sheet) mountSheet();
+  window.scrollTo({ top: UI.keepScroll ? UI.keepScroll : 0 });
+  UI.keepScroll = 0;
+}
+function rerender(){ UI.keepScroll = window.scrollY; render(); }
+
+function shell(active, body){
+  const has = !!S.profile;
+  const nav = NAV.map(([k,l]) => `<a href="#${k}" class="${active===k?"on":""}">${IC[k]}<span>${l}</span></a>`).join("");
+  return `
+  ${S.demo ? `<div class="demo-bar"><span>You're looking at <b>sample data</b> (an example customer in week 7).</span><button data-act="start-own">Start my own plan</button></div>` : ""}
+  <div class="shell">
+    <aside class="side">
+      ${brand()}
+      <nav>${has ? nav : ""}
+        <div class="sep"></div>
+        <a href="#why" class="${active==="why"?"on":""}">${IC.why}<span>Why we built this</span></a>
+        ${has ? `<a href="#settings" class="${active==="settings"?"on":""}">${IC.settings}<span>My plan settings</span></a>` : `<a href="#welcome">${IC.today}<span>Get started</span></a>`}
+      </nav>
+      <div class="side-foot">An independent prototype for the Mosaic Fellowship Builder Challenge. Not an official Man Matters product.<br><br>General information, not medical advice. Your doctor's instructions come first.</div>
+    </aside>
+    <div>
+      <header class="topbar">
+        ${brand()}
+        <div class="top-actions">
+          <a class="icon-btn" href="#why" aria-label="Why we built this">Why this?</a>
+          ${has ? `<a class="icon-btn" href="#settings" aria-label="Plan settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a>` : `<a class="icon-btn" href="#welcome">Start</a>`}
+        </div>
+      </header>
+      <main>${body}
+        <div class="foot">Steady is an independent prototype built for the Mosaic Fellowship Builder Challenge, not an official Man Matters product. It gives general information, not medical advice: follow your doctor's instructions. Everything you enter stays in this browser on this device.</div>
+      </main>
+    </div>
+  </div>
+  ${has ? `<nav class="bottomnav">${nav}</nav>` : ""}`;
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+function vWelcome(){
+  return `<div class="welcome">
+    <section class="w-art">
+      ${brand("#welcome")}
+      <h1>Treatment takes months. Checkout takes a minute. <span class="serif"><em>Steady</em> covers the months in between.</span></h1>
+      <p class="lead">A companion for anyone on a Man Matters hair treatment. It tells you what's normal each week, keeps refills from running out, makes every doctor consult pick up where the last one left off, and gives you an honest way to decide when to stop.</p>
+      <div class="w-points">
+        <div><i>1</i><span>Know what to expect: shedding first, results at 4–6 months, and the total cost up front.</span></div>
+        <div><i>2</i><span>Check-ins with photos at weeks 2, 6, 12 and 24, so you can see progress instead of guessing.</span></div>
+        <div><i>3</i><span>Refill and order tracking, and a clear way to get help from a person when something goes wrong.</span></div>
+      </div>
+    </section>
+    <section class="w-panel">
+      <div class="stack">
+        <div class="eyebrow">Get started</div>
+        <h2 style="font-size:24px">Where are you right now?</h2>
+        <p class="muted" style="margin-bottom:8px">Pick one. You can switch at any time.</p>
+        <a class="w-option primary" href="#" data-act="load-demo"><span class="w-o-ic">👀</span><span><div class="w-o-t">Explore with sample data</div><div class="w-o-sub">See the app as a customer in week 7 of treatment. The quickest way to try it.</div></span><span class="arr">→</span></a>
+        <a class="w-option" href="#setup"><span class="w-o-ic">🌱</span><span><div class="w-o-t">I've started a treatment</div><div class="w-o-sub">Set up your plan in under a minute</div></span><span class="arr">→</span></a>
+        <a class="w-option" href="#preview"><span class="w-o-ic">🧭</span><span><div class="w-o-t">I'm thinking about starting</div><div class="w-o-sub">See what 6 months really looks like, and what it costs</div></span><span class="arr">→</span></a>
+        <a class="w-option" href="#why"><span class="w-o-ic">💡</span><span><div class="w-o-t">Why this exists</div><div class="w-o-sub">The customer research behind it</div></span><span class="arr">→</span></a>
+      </div>
+      <p class="small muted" style="margin-top:22px">An independent prototype for the Mosaic Fellowship Builder Challenge. General information, not medical advice. Your data stays in this browser.</p>
+    </section>
+  </div>`;
+}
+
+function vSetup(){
+  const d = UI.setupDraft || (UI.setupDraft = S.profile ? JSON.parse(JSON.stringify(S.profile)) : { startDate: today(), routine:["solution","gummies"], packDays:30, monthlyPrice:1500, buffer:7 });
+  const pick = Object.entries(ITEMS).map(([id,it]) => `<button type="button" class="rp ${d.routine.includes(id)?"on":""}" data-act="setup-item" data-id="${id}"><span class="box">${IC.check}</span><span><b>${it.name}</b><span>${it.hint}</span></span></button>`).join("");
+  return `<div class="setup">
+    <div class="row between">${brand("#welcome")}<a class="icon-btn" href="${S.profile ? "#settings" : "#welcome"}">Cancel</a></div>
+    <div style="height:26px"></div>
+    <div class="stack-lg">
+      <div><div class="eyebrow">${S.profile ? "Edit your plan" : "Set up your plan"}</div><h1 style="margin-top:6px">Tell us about your <span class="serif" style="color:var(--teal);font-size:1.1em"><em>treatment</em></span></h1><p class="muted" style="margin-top:8px">Three quick things. No name, no phone number, no account. It all stays on this device.</p></div>
+      <form data-form="setup" class="stack-lg">
+        <label class="f"><span>1 · When did you start (or when will you)?</span><input class="input" type="date" name="startDate" value="${esc(d.startDate)}" required><small>The day of your first dose. Everything else is timed from here.</small></label>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">2 · What's in your daily routine?</div><div class="routine-pick">${pick}</div><small class="muted" style="display:block;margin-top:6px;font-size:12px">Pick what your doctor or kit includes. Follow the dosing on your prescription or pack.</small></div>
+        <div class="form-grid two">
+          <label class="f"><span>3 · How long does one pack last?</span><select class="input" name="packDays">${[30,60,90].map(n=>`<option value="${n}" ${d.packDays==n?"selected":""}>${n} days</option>`).join("")}</select></label>
+          <label class="f"><span>Your price per month</span><div class="rupee"><input class="input" type="number" min="0" step="50" name="monthlyPrice" value="${esc(d.monthlyPrice)}"></div><small>Whatever you actually pay. Used for the cost view.</small></label>
+          <label class="f"><span>Remind me to reorder</span><select class="input" name="buffer">${[5,7,10].map(n=>`<option value="${n}" ${d.buffer==n?"selected":""}>${n} days before I run out</option>`).join("")}</select></label>
+          ${S.profile ? `<label class="f"><span>Current pack opened on</span><input class="input" type="date" name="packStart" value="${esc(d.packStart || d.startDate)}"></label>` : ""}
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">${S.profile ? "Save changes" : "Start my plan"}</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function vToday(){
+  const k = ctx(), p = k.phase, rf = refill(), nc = nextCheck(), late = lateOrders(), urg = urgentEffects();
+  const weeks = Array.from({length:26}, (_,i) => { const w = i+1, ph = phaseFor(i*7); return `<span class="${ph.key} ${w<=k.week && k.started ? "f":""} ${w===k.week && k.started?"now":""}" title="Week ${w}: ${ph.name}"></span>`; }).join("");
+  const reviewDate = addDays(S.profile.startDate, 168);
+
+  const alerts = [];
+  if (urg.length) alerts.push(`<a class="alert urgent" href="#help/reaction"><i class="dot"></i><div><b>You logged ${urg.map(e=>EFFECTS.find(x=>x.id===e).label.toLowerCase()).join(" and ")}</b><span>Stop applying and get medical advice. Don't wait for your next check-in.</span></div><span class="go">What to do →</span></a>`);
+  late.forEach(o => alerts.push(`<a class="alert ${o.late>3?"urgent":""}" href="#help/late"><i class="dot"></i><div><b>Your order is ${plural(o.late,"day")} late</b><span>It was promised by ${fmt(o.promised)}.${o.late>3 ? " That's long enough to ask for a person." : ""}</span></div><span class="go">Get help →</span></a>`));
+  if (rf.status === "out") alerts.push(`<a class="alert urgent" href="#refills"><i class="dot"></i><div><b>Your pack has run out</b><span>A gap in treatment can undo progress. Reorder now, or tell your doctor.</span></div><span class="go">Refills →</span></a>`);
+  else if (rf.status === "reorder") alerts.push(`<a class="alert" href="#refills"><i class="dot"></i><div><b>Time to reorder</b><span>${plural(rf.left,"day")} left. Ordering now leaves room for delivery.</span></div><span class="go">Refills →</span></a>`);
+  if (nc && nc.s === "late") alerts.push(`<a class="alert" href="#checkins"><i class="dot"></i><div><b>Your ${nc.c.label} check-in is overdue</b><span>It was due ${fmt(nc.due)}. It takes 2 minutes: 3 photos and a few taps.</span></div><span class="go">Do it →</span></a>`);
+
+  const due = dueItems(k.t), log = S.log[k.t] || {};
+  const slots = ["am","pm"].map(sl => { const its = due.filter(i => ITEMS[i].slot === sl); if (!its.length) return ""; return `<div class="slot-label">${sl==="am"?"MORNING":"NIGHT"}</div>` + its.map(i => `<button class="task ${log[i]?"on":""}" data-act="tick" data-id="${i}"><span class="tick">${IC.check}</span><span><div class="t-name">${ITEMS[i].name}</div><div class="t-hint">${ITEMS[i].hint}</div></span></button>`).join(""); }).join("");
+  const dots = Array.from({length:7}, (_,i) => { const d = addDays(k.t, i-6); const st = diff(S.profile.startDate,d) < 0 ? "" : (d === k.t ? (dayState(d)==="full"?"full":"") : dayState(d)); return `<i class="${st==="none"?"":st}" title="${fmt(d)}">${dow(d)}</i>`; }).join("");
+  const adh = adherence(7), stk = streak();
+
+  const refillBody = rf.status === "ordered"
+    ? `<div class="mini-v">${rf.left}<small>days left</small></div><div class="mini-foot"><span class="pill ${late.length?"late":"done"}">${late.length ? "Order late" : "Reorder placed"}</span><a href="#refills" class="small" style="font-weight:600;text-decoration:none">Track →</a></div>`
+    : `<div class="mini-v">${rf.left}<small>days left</small></div><div class="mini-foot"><span class="pill ${rf.status==="ok"?"":rf.status==="out"?"urgent":"due"}">${rf.status==="ok" ? `Reorder by ${fmt(rf.reorderBy)}` : rf.status==="out" ? "Run out" : "Reorder now"}</span><a href="#refills" class="small" style="font-weight:600;text-decoration:none">Refills →</a></div>`;
+  const checkBody = nc
+    ? `<div class="mini-v">${esc(nc.c.label)}</div><div class="mini-foot"><span class="pill ${nc.s==="late"?"late":nc.s==="due"?"due":""}">${nc.s==="late"?"Overdue":"Due"} ${fmt(nc.due)}</span><a href="#" data-act="open-check" data-id="${nc.c.id}" class="small" style="font-weight:600;text-decoration:none">${nc.s==="upcoming"?"Preview":"Start"} →</a></div>`
+    : `<div class="mini-v">All done</div><div class="mini-foot"><span class="pill done">5 of 5 complete</span></div>`;
+
+  return `
+  <section class="hero">
+    <div class="row between wrap"><div class="eyebrow">${k.started ? `Week ${k.week} of 26 · Day ${k.day+1}` : `Starts ${rel(-k.raw)}`}</div><span class="pill dark">${esc(p.weeks)}</span></div>
+    <h1>${k.started ? `<span class="serif"><em>${esc(p.name)}</em></span>` : `Getting <span class="serif"><em>ready</em></span>`}</h1>
+    <p>${k.started ? esc(p.summary) : "Take your baseline photos on day 1. Everything you'll compare later depends on them."}</p>
+    <div class="weeks" aria-label="26-week progress">${weeks}</div>
+    <div class="weeks-legend"><span>Started ${fmt(S.profile.startDate)}</span><span>Six-month review ≈ ${fmt(reviewDate)}</span></div>
+  </section>
+  ${alerts.length ? `<div class="alerts">${alerts.join("")}</div>` : ""}
+  <section class="card" style="margin-top:14px">
+    <div class="card-head"><h2>Today's routine</h2><span class="small muted">${parse(k.t).toLocaleDateString("en-IN",{weekday:"long", day:"numeric", month:"short"})}</span></div>
+    ${due.length ? slots : `<div class="empty">${k.started ? "Nothing scheduled today." : "Your routine starts on " + fmt(S.profile.startDate) + "."}</div>`}
+    <div class="streak">
+      <div><div class="big-num">${stk}<small>day streak</small></div><div class="small muted" style="margin-top:4px">${adh===null ? "Adherence shows after your first full day" : `${adh}% of doses taken in the last 7 days`}</div></div>
+      <div class="dots" aria-label="Last 7 days">${dots}</div>
+    </div>
+  </section>
+  <div class="grid2" style="margin-top:14px">
+    <section class="card mini"><div class="eyebrow">Refill</div><div class="mini-k">Current pack runs out ${fmt(rf.runOut)}</div>${refillBody}</section>
+    <section class="card mini"><div class="eyebrow">Next check-in</div><div class="mini-k">${nc ? esc(nc.c.why) : "You've completed every check-in in the plan."}</div>${checkBody}</section>
+  </div>
+  <section class="card" style="margin-top:14px">
+    <div class="card-head"><h2>Is this normal right now?</h2><a href="#journey">Full journey →</a></div>
+    <div class="lists">
+      <div><h3>Expected in ${esc(p.short.toLowerCase())}</h3><ul class="clean">${p.normal.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div><h3>Talk to a doctor if</h3><ul class="clean warn">${p.doctor.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="tip"><b>This week:</b> ${esc(p.tip)}</div>
+  </section>`;
+}
+
+function vJourney(arg){
+  const k = ctx(), start = S.profile.startDate;
+  const items = PHASES.slice(0,5).map(p => {
+    const st = !k.started ? "" : k.day >= p.to ? "past" : (k.day >= p.from ? "now" : "");
+    return `<div class="tl-item ${st}"><span class="tl-dot"></span>
+      <details ${st==="now" || (!k.started && p.key==="p1") ? "open":""}>
+        <summary><div><h3>${esc(p.name)} ${st==="now"?'<span class="pill due" style="margin-left:6px">You are here</span>':""}${st==="past"?'<span class="pill done" style="margin-left:6px">Done</span>':""}</h3><div class="tl-range">${esc(p.weeks)} · ${fmt(addDays(start,p.from))} – ${fmt(addDays(start,p.to-1))}</div></div><span class="chev">${IC.chev}</span></summary>
+        <div class="tl-body"><p>${esc(p.summary)}</p>
+          <div class="lists" style="margin-top:12px"><div><h3>What's normal</h3><ul class="clean">${p.normal.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>Talk to a doctor if</h3><ul class="clean warn">${p.doctor.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+          <div class="tip"><b>Tip:</b> ${esc(p.tip)}</div></div>
+      </details></div>`;
+  }).join("");
+  const total = S.profile.monthlyPrice * 6, sp = Math.min(spent(), total);
+  return `
+  <div class="page-head"><div class="eyebrow">Your journey</div><h1>Six months, <span class="serif"><em>honestly</em></span></h1><p>Hair treatment follows a fairly predictable shape: shedding first, then holding steady, then slow gains. Knowing the shape makes it much easier to stick with.</p></div>
+  ${k.day >= 183 ? `<div class="alerts" style="margin-top:0;margin-bottom:14px"><div class="alert info"><i class="dot"></i><div><b>You're past six months</b><span>${esc(PHASES[5].summary)}</span></div></div></div>` : ""}
+  <div class="tl">${items}</div>
+  <section class="card" style="margin-top:22px">
+    <div class="card-head"><h2>What it costs</h2><a href="#settings">Edit price →</a></div>
+    <div class="cost-out" style="margin-top:0">
+      <div><div class="k">Spent so far (approx.)</div><div class="v">${inr(sp)}</div></div>
+      <div class="hl"><div class="k">Full 6-month plan</div><div class="v">${inr(total)}</div></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">At ${inr(S.profile.monthlyPrice)} a month, that's about ${inr(S.profile.monthlyPrice/30)} a day. Your check-in photos are how you'll know whether it's worth it, so don't skip them.</p>
+  </section>
+  ${vStop(arg === "stop")}`;
+}
+
+function vStop(focus){
+  const k = ctx(), r = UI.stopReason;
+  const reasons = [ ["results","It's not working"], ["effects","Side effects"], ["cost","It costs too much"], ["happy","I'm happy with my results"], ["routine","The routine is too much"] ];
+  const answers = {
+    results: k.day < 168
+      ? { h:`You're in week ${k.week}. It's probably too early to judge.`, b:[`Most hair treatments need 4–6 months before you can judge them fairly, and the first couple of months often look worse because of shedding.`, `Before deciding, do your next check-in and compare the photos with your baseline. Then bring both to a doctor consult and ask: "Is this on track, or should we adjust?"`] }
+      : { h:"Six months is a fair point to review.", b:[`Bring your baseline and Week 24 photos to a consult and ask your doctor plainly: continue, adjust, switch, or stop?`, `If you stop, ask for a plan. Don't just drop prescription treatment.`] },
+    effects: { h:"Talk to your doctor before your next dose.", urgent:true, b:[`For dizziness, chest pain, a racing heartbeat, swelling of the face, hands or feet, or a severe rash, stop applying and get medical care now.`, `For milder effects like itching or flaking, keep a note and ask your doctor. A change of formulation or routine is often an option.`] },
+    cost: { h:"Ask about a lighter plan before stopping.", b:[`You've spent about ${inr(spent())} so far. Ask your doctor whether a simpler or cheaper routine could keep your results, rather than stopping suddenly.`, `Hair kept by treatments like minoxidil is usually lost within a few months of stopping, so make this a planned decision.`] },
+    happy: { h:"Great. Now ask for a maintenance plan.", b:[`Results usually depend on continuing treatment. Ask your doctor what to keep, what you can drop, and how often to check in.`, `Keep taking photos every 3 months so you'll notice early if anything changes.`] },
+    routine: { h:"Make it easier before you give it up.", b:[`Tie each step to something you already do every day, like brushing your teeth or going to bed. The daily checklist and streak are here to help.`, `Ask your doctor whether your routine can be simplified. Fewer steps done every day beat a perfect routine done half the time.`] }
+  };
+  const a = r && answers[r];
+  return `<section class="card" id="stop" style="margin-top:14px">
+    <div class="eyebrow">Exit plan</div><h2 style="margin-top:4px">Thinking of stopping?</h2>
+    <p class="muted small" style="margin-top:6px">Stopping is a real option, and it deserves a plan. What's the main reason?</p>
+    <div class="chips" style="margin-top:14px">${reasons.map(([id,l]) => `<button class="chip ${r===id?"on":""}" data-act="stop-reason" data-v="${id}">${l}</button>`).join("")}</div>
+    ${a ? `<div class="answer ${a.urgent?"urgent":""}"><h3>${esc(a.h)}</h3>${a.b.map(x=>`<p class="small">${esc(x)}</p>`).join("")}</div>` : ""}
+    <div class="tip" style="margin-top:16px"><b>What happens if I stop?</b> Hair regrown or kept by treatments like minoxidil usually sheds again within a few months of stopping. Whether and how to taper depends on your prescription, so that's a decision for your doctor. There's no one-size-fits-all schedule.</div>
+  </section>`;
+}
+
+function vCheckins(){
+  const rows = CHECKS.map(c => {
+    const st = checkStatus(c), done = S.checks[c.id];
+    const pill = st.s==="done" ? `<span class="pill done">Done ${fmt(done.done)}</span>` : st.s==="late" ? `<span class="pill late">Overdue</span>` : st.s==="due" ? `<span class="pill due">Due ${rel(diff(today(),st.due))}</span>` : `<span class="pill">${fmt(st.due)}</span>`;
+    return `<div class="ci"><span class="ci-badge ${st.s}">${st.s==="done" ? IC.check.replace('<svg','<svg width="18" height="18" stroke="#fff" stroke-width="3" fill="none"') : esc(c.short)}</span>
+      <div class="ci-main"><div class="row wrap" style="gap:8px"><b>${esc(c.label)}</b>${pill}</div><p>${esc(c.why)}</p></div>
+      <button class="btn btn-sm ${st.s==="done"?"btn-ghost":"btn-primary"}" data-act="open-check" data-id="${c.id}">${st.s==="done"?"View":"Start"}</button></div>`;
+  }).join("");
+
+  const base = S.checks.w0, last = lastDoneCheck(), lastC = last && last.id !== "w0" ? S.checks[last.id] : null;
+  const a = UI.compareAngle;
+  const photo = (chk, lbl) => `<figure><div class="ph">${chk && chk.photos && chk.photos[a] ? `<img src="${chk.photos[a]}" alt="${lbl} photo">` : `<span class="small muted">No photo yet</span>`}</div><figcaption>${lbl}</figcaption></figure>`;
+
+  const advice = S.advice.slice().sort((x,y) => y.date.localeCompare(x.date)).map(x => `<div class="advice"><div class="who">${fmt(x.date)} · ${esc(x.who || "Doctor")}</div><p>${esc(x.text)}</p></div>`).join("");
+
+  return `
+  <div class="page-head"><div class="eyebrow">Check-ins</div><h1>See progress, <span class="serif"><em>don't guess</em></span></h1><p>Five short check-ins across six months. Each one is 3 photos and a few taps. Together they show whether it's working, and they give any doctor the full picture in 30 seconds.</p></div>
+  <section class="card">${rows}</section>
+  <section class="card">
+    <div class="card-head"><h2>Before and after</h2><span class="small muted">Same angle, side by side</span></div>
+    <div class="seg">${ANGLES.map(x=>`<button class="${a===x.id?"on":""}" data-act="angle" data-v="${x.id}">${x.label}</button>`).join("")}</div>
+    <div class="compare">${photo(base, base ? `Baseline · ${fmt(base.done)}` : "Baseline")}${photo(lastC, lastC ? `${last.label} · ${fmt(lastC.done)}` : "Latest check-in")}</div>
+    ${!base ? `<p class="small muted" style="margin-top:10px">Start with your baseline check-in. Everything is compared to it.</p>` : ""}
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Doctor handover</h2><button class="btn btn-sm btn-lime" data-act="copy" data-target="handover">Copy</button></div>
+    <p class="small muted">Got a consult, maybe with a different doctor than last time? Paste this at the start so nobody starts from zero. It contains no name or contact details.</p>
+    <pre class="handover" id="handover">${esc(handover())}</pre>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>What doctors told me</h2><button class="btn btn-sm btn-ghost" data-act="toggle-advice">${UI.showAdviceForm ? "Close" : "+ Add"}</button></div>
+    <p class="small muted">A running record, so advice doesn't change without you noticing. It also goes into the handover above.</p>
+    ${UI.showAdviceForm ? `<form class="inline-form stack" data-form="advice">
+      <div class="form-grid two"><label class="f"><span>Date</span><input class="input" type="date" name="date" value="${today()}" required></label><label class="f"><span>Who</span><input class="input" name="who" placeholder="e.g. Doctor 2, or the coach" maxlength="40"></label></div>
+      <label class="f"><span>What they advised</span><textarea class="input" name="text" required maxlength="400" placeholder="e.g. Shedding is expected at this stage. Continue the same routine and check in at week 12."></textarea></label>
+      <button class="btn btn-primary" type="submit">Save</button></form>` : ""}
+    ${advice || (UI.showAdviceForm ? "" : `<div class="empty" style="margin-top:12px">Nothing yet. Add notes after each consult.</div>`)}
+  </section>`;
+}
+
+function handover(){
+  const k = ctx(), p = S.profile;
+  const routine = p.routine.map(i => `${ITEMS[i].name} (${ITEMS[i].slot==="am"?"morning":"night"}${ITEMS[i].freq==="alt"?", alternate days":ITEMS[i].freq==="weekly"?", weekly":""})`).join("; ");
+  const adh = adherence(14);
+  const checks = CHECKS.map(c => { const st = checkStatus(c), d = S.checks[c.id];
+    if (st.s === "done") { const fall = d.fall ? ` · hair fall ${d.fall==="more"?"MORE than":d.fall==="less"?"LESS than":"about the same as"} last check` : ""; const eff = (d.effects||[]).length ? ` · noticed: ${d.effects.map(e=>EFFECTS.find(x=>x.id===e).label.toLowerCase()).join(", ")}` : ""; const note = d.note ? ` · note: "${d.note}"` : ""; return `  ✓ ${c.label} (${fmt(d.done)})${fall}${eff}${note}`; }
+    if (st.s === "late") return `  ! ${c.label}: overdue (was due ${fmt(st.due)})`;
+    return `  · ${c.label}: ${fmt(st.due)}`; }).join("\n");
+  const adv = S.advice.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(a => `  ${fmt(a.date)}, ${a.who || "Doctor"}: ${a.text}`).join("\n") || "  None recorded yet";
+  const qs = questions();
+  return `HAIR TREATMENT SUMMARY (shared by the patient)
+Started: ${fmtY(p.startDate)}
+Now: week ${k.week} of 26, ${k.phase.name.toLowerCase()}
+Routine: ${routine}
+Doses taken, last 14 days: ${adh===null?"not enough data yet":adh+"%"}
+Pack runs out: ${fmt(refill().runOut)}
+
+Check-ins:
+${checks}
+
+Previous advice:
+${adv}
+
+My questions today:
+${qs.map(q=>"  - "+q).join("\n")}`;
+}
+function questions(){
+  const k = ctx(), last = lastDoneCheck(), d = last ? S.checks[last.id] : null, q = [];
+  if (k.phase.key === "p2" || (d && d.fall === "more")) q.push("Is the amount of shedding I'm seeing within the normal range for this stage?");
+  if (d && (d.effects||[]).length) q.push(`Should anything change because of the ${d.effects.map(e=>EFFECTS.find(x=>x.id===e).label.toLowerCase()).join(" and ")}?`);
+  const a = adherence(14); if (a !== null && a < 80) q.push("I'm missing doses. Can my routine be simplified?");
+  if (k.day >= 150) q.push("Based on my photos, should I continue, adjust, or move to maintenance? If I stop, what's the plan?");
+  if (k.day < 150) q.push(`What should I expect between now and my next check-in?`);
+  return q;
+}
+
+function vRefills(){
+  const rf = refill(), p = S.profile, late = lateOrders();
+  const pct = Math.max(0, Math.min(1, rf.left / p.packDays));
+  const C = 2*Math.PI*56;
+  const color = rf.status === "out" ? "var(--alert)" : rf.status === "reorder" ? "var(--warn)" : "var(--teal)";
+  const statusLine = { ok:`You're fine for now. Reorder by <b>${fmt(rf.reorderBy)}</b> to leave ${p.buffer} days for delivery.`, reorder:`<b>Reorder now.</b> Your ${p.buffer}-day delivery window has started.`, out:`<b>You've run out.</b> Reorder now, and tell your doctor if you've missed several days.`, ordered:`Reorder placed. We'll flag it here if it runs past its promised date.` }[rf.status];
+  const orders = S.orders.slice().sort((a,b)=>b.placed.localeCompare(a.placed)).map(o => {
+    const l = (o.status==="placed"||o.status==="shipped") ? diff(o.promised, today()) : 0;
+    const pill = o.status==="delivered" ? `<span class="pill done">Delivered</span>` : o.status==="cancelled" ? `<span class="pill">Cancelled</span>` : l > 0 ? `<span class="pill ${l>3?"urgent":"late"}">${plural(l,"day")} late</span>` : `<span class="pill due">${o.status==="shipped"?"Shipped":"Placed"}: due ${fmt(o.promised)}</span>`;
+    return `<div class="order"><div class="order-main"><div class="row wrap" style="gap:8px"><b>${esc(o.item || "Refill pack")}</b>${pill}</div><p>Ordered ${fmt(o.placed)} · promised by ${fmt(o.promised)}</p>${l>3 ? `<a class="btn btn-sm btn-primary" style="margin-top:10px" href="#help/late">Ask for a person</a>` : ""}</div>
+      <select data-act="order-status" data-id="${o.id}" aria-label="Order status">${["placed","shipped","delivered","cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s[0].toUpperCase()+s.slice(1)}</option>`).join("")}</select></div>`;
+  }).join("");
+  return `
+  <div class="page-head"><div class="eyebrow">Refills</div><h1>Never run out <span class="serif"><em>mid-treatment</em></span></h1><p>A missed week is the easiest way to lose progress. Steady works out your reorder date from your pack size and leaves room for delivery.</p></div>
+  <section class="card">
+    <div class="ring-wrap">
+      <div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="var(--mist)" stroke-width="12" fill="none"/><circle cx="66" cy="66" r="56" stroke="${color}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="ring-c"><div><b>${rf.left}</b><span>days left</span></div></div></div>
+      <div style="flex:1;min-width:220px">
+        <p>${statusLine}</p>
+        <dl class="kv" style="margin-top:14px"><dt>Pack opened</dt><dd>${fmt(p.packStart)}</dd><dt>Runs out</dt><dd>${fmt(rf.runOut)}</dd><dt>Reorder by</dt><dd>${fmt(rf.reorderBy)}</dd></dl>
+      </div>
+    </div>
+    <div class="row wrap" style="margin-top:18px">
+      <button class="btn btn-primary btn-sm" data-act="toggle-order">${UI.showOrderForm ? "Close" : "I've placed a reorder"}</button>
+      <button class="btn btn-ghost btn-sm" data-act="new-pack">I've opened a new pack</button>
+    </div>
+    ${UI.showOrderForm ? `<form class="inline-form stack" data-form="order">
+      <div class="form-grid two"><label class="f"><span>Ordered on</span><input class="input" type="date" name="placed" value="${today()}" required></label><label class="f"><span>Promised delivery by</span><input class="input" type="date" name="promised" value="${addDays(today(), 5)}" required><small>The date shown at checkout. We'll hold them to it.</small></label></div>
+      <label class="f"><span>What did you order? (optional)</span><input class="input" name="item" placeholder="e.g. Refill pack, 1 month" maxlength="60"></label>
+      <button class="btn btn-primary" type="submit">Track this order</button></form>` : ""}
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Orders</h2><span class="small muted">${late.length ? `<span style="color:var(--warn);font-weight:600">${plural(late.length,"order")} late</span>` : "All on time"}</span></div>
+    ${orders || `<div class="empty">No orders tracked yet. Add one when you reorder, and we'll tell you if it runs late.</div>`}
+  </section>
+  <section class="card tint flat">
+    <h3>What good delivery looks like</h3>
+    <div class="std"><div>A ship-by date you can see, and tracking that actually moves</div><div>A real person to talk to if it's more than 3 days late</div><div>Refunds to your original payment method, not a wallet that expires</div></div>
+    <p class="small muted" style="margin-top:10px">This is the standard Steady proposes. If yours falls short, <a href="#help/late">here's what to say</a>.</p>
+  </section>`;
+}
+
+/* ---------- help ---------- */
+function helpIssues(){
+  const k = ctx(), rf = refill(), late = lateOrders().sort((a,b)=>b.late-a.late)[0], last = lastDoneCheck(), effs = last ? (S.checks[last.id].effects||[]) : [];
+  return [
+    { id:"late", ic:"📦", t:"My order is late", s:"Missed delivery date",
+      expect:["A confirmed delivery date or a replacement sent by the fastest option","A real person if it's more than 3 days late","If you cancel, a refund to your original payment method"],
+      msg:`Hi, my order placed on ${late?fmt(late.placed):"[date]"} was promised by ${late?fmt(late.promised):"[date]"} and is now ${late?plural(late.late,"day"):"[X] days"} late. I'm in week ${k.week} of my hair treatment and will run out in ${plural(rf.left,"day")}, so a gap will affect my treatment.\n\nPlease either confirm a delivery date or send a replacement by the fastest option. If neither is possible today, please connect me to a person. If I cancel, I'd like the refund to my original payment method, not the wallet.` },
+    { id:"refund", ic:"↩️", t:"My refund went to the wallet", s:"Want it back to my bank",
+      expect:["A refund to the original payment method on request","A clear timeline for when it will arrive","Confirmation in writing"],
+      msg:`Hi, I cancelled an order and the refund was credited to my in-app wallet. I didn't choose that, and I'd like it refunded to my original payment method instead. Please confirm the amount and when I'll receive it.` },
+    { id:"followup", ic:"📞", t:"My follow-up never happened", s:"Missed or rescheduled call",
+      expect:["A new slot, ideally with the same doctor as before","A doctor who reads your history before the call (paste the handover)","A reminder before the call"],
+      msg:`Hi, I had a follow-up consult scheduled that didn't happen. I'm in week ${k.week} of my hair treatment. Please rebook me, with the same doctor as last time if possible. I'll share a short summary of my progress so far at the start of the call.`, extra:`<a class="btn btn-sm btn-ghost" href="#checkins" style="margin-top:10px">Open doctor handover →</a>` },
+    { id:"reaction", ic:"⚠️", t:"I'm having a reaction", s:"Itching, rash, dizziness…", urgent:true,
+      expect:["Get medical care now for dizziness, chest pain, a racing heartbeat, swelling, or a severe rash. Stop applying first.","For milder effects, talk to your doctor before your next dose","Log what you noticed in a check-in so it's on record"],
+      msg:`Hi, I'm in week ${k.week} of my hair treatment and I've noticed ${effs.length ? effs.map(e=>EFFECTS.find(x=>x.id===e).label.toLowerCase()).join(", ") : "[describe what you've noticed]"}. It started around [date]. Please connect me with a doctor before my next dose. I'd like to know whether I should pause, change the product or adjust the routine.` },
+    { id:"product", ic:"🔍", t:"Product looks or feels different", s:"Batch, expiry, formula",
+      expect:["The batch number, manufacturing date and expiry date for your product","To be told if the formulation has changed","A replacement if it's close to expiry or looks wrong"],
+      msg:`Hi, the product I received looks or feels different from my previous pack [describe: smell, texture, colour, irritation]. Could you share the batch number and manufacturing and expiry dates, and confirm whether the formulation has changed? If it's close to expiry or may be faulty, I'd like a replacement.` },
+    { id:"results", ic:"📉", t:"I'm not seeing results", s:"Is it working?",
+      expect: k.day < 168 ? [`At week ${k.week}, it's usually too early to judge. Most treatments need 4–6 months.`,"Compare your check-in photos with your baseline","Ask a doctor whether you're on track"] : ["A review consult with your photos","An honest answer: continue, adjust, or stop","A plan if you do stop"],
+      msg:`Hi, I'm in week ${k.week} of my hair treatment and I'm not sure it's working. I have check-in photos from the start and from my latest check-in. Could I book a consult to review them and talk about whether to continue, adjust, or stop?`, extra:`<a class="btn btn-sm btn-ghost" href="#journey/stop" style="margin-top:10px">Open the stopping guide →</a>` }
+  ];
+}
+function vHelp(arg){
+  const issues = helpIssues(), sel = issues.find(i => i.id === arg);
+  return `
+  <div class="page-head"><div class="eyebrow">Help</div><h1>Something went <span class="serif"><em>wrong?</em></span></h1><p>Pick what happened. Steady tells you what's reasonable to ask for and writes the message for you, with your treatment details filled in. No bots, no going in circles.</p></div>
+  <div class="tiles">${issues.map(i => `<a class="tile ${sel&&sel.id===i.id?"on":""}" href="#help/${i.id}"><div class="ti">${i.ic}</div><b>${esc(i.t)}</b><span>${esc(i.s)}</span></a>`).join("")}</div>
+  ${sel ? `<section class="card" id="help-detail" style="margin-top:14px">
+    ${sel.urgent ? `<div class="answer urgent" style="margin-top:0;margin-bottom:16px"><h3>If it's serious, don't wait</h3><p class="small">Stop applying and get medical care now for dizziness, fainting, chest pain, a racing heartbeat, swelling of the face, hands or feet, or a severe rash.</p></div>` : ""}
+    <h2>${esc(sel.t)}</h2>
+    <h3 style="margin-top:14px">What's reasonable to ask for</h3>
+    <div class="std">${sel.expect.map(x=>`<div>${esc(x)}</div>`).join("")}</div>
+    <div class="row between" style="margin-top:18px"><h3>Your message, ready to send</h3><button class="btn btn-sm btn-lime" data-act="copy" data-target="msg">Copy</button></div>
+    <div class="msg" id="msg">${esc(sel.msg)}</div>
+    <p class="small muted" style="margin-top:8px">Paste it into the app chat, WhatsApp or email support. Fill in anything in [brackets] first.</p>
+    ${sel.extra || ""}
+  </section>` : `<p class="small muted" style="margin-top:14px">Messages fill in your week of treatment, days of product left and order dates automatically.</p>`}`;
+}
+
+/* ---------- why ---------- */
+function vWhy(){
+  const I = INSIGHTS;
+  const bars = I.patterns.slice().sort((a,b)=>b.n-a.n).map(x => `<div class="bar-row"><div class="bl">${esc(x.label)}</div><div class="bn">${x.n} of 5</div><div class="track"><div class="fill ${x.positive?"pos":""}" style="width:${x.n/5*100}%"></div></div></div>`).join("");
+  return `
+  <section class="why-hero">
+    <div class="eyebrow">Why we built this</div>
+    <h1>${esc(I.brand)} customers are sold a 6-month treatment but <span class="serif"><em>supported like a one-time purchase.</em></span></h1>
+    <p>Based on ${esc(I.basis)}. ${esc(I.liked)}</p>
+    ${S.profile ? "" : `<a class="btn btn-lime" href="#" data-act="load-demo" style="margin-top:18px">Try the app with sample data →</a>`}
+  </section>
+  <section class="card" style="margin-top:14px"><div class="card-head"><h2>What customers told us</h2><span class="small muted">Patterns across the 5 customers in Part 1</span></div><div class="bars">${bars}</div></section>
+  <section class="card"><div class="eyebrow">Root cause</div><p class="quote" style="margin-top:8px">A <em>long-term treatment</em>, set up like a <em>one-time purchase</em>.</p><ul class="clean" style="margin-top:14px">${I.drivers.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  <section class="card"><div class="card-head"><h2>How Steady answers each one</h2></div>
+    <div style="overflow-x:auto"><table class="map"><thead><tr><th>What we heard</th><th>What the app does</th><th></th></tr></thead><tbody>${MAPPING.map(m=>`<tr><td><b>${esc(m.need)}</b></td><td>${esc(m.feature)}</td><td><a href="${m.route}" ${S.profile||m.route==="#preview"?"":'data-act="load-demo" data-go="'+m.route+'"'}>${esc(m.cta)} →</a></td></tr>`).join("")}</tbody></table></div>
+  </section>
+  <div class="grid2">
+    <section class="card"><h2>Why this problem</h2><ol class="num-list">${I.whyChosen.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>
+    <section class="card"><h2>Problems we considered</h2>${I.considered.map(c=>`<div style="margin-top:12px"><b class="small" style="font-size:14px">${esc(c.p)}</b><p class="small muted">${esc(c.why)}</p></div>`).join("")}</section>
+  </div>
+  <section class="card"><h2>What the app can't fix alone</h2><p class="small muted" style="margin-top:6px">Steady makes the gaps visible to the customer. Some fixes have to come from ${esc(I.brand)}' side: refunds to the original payment method by default, the same doctor throughout, ship-by guarantees on refills, and full label transparency (sugar per gummy, active amounts, batch and expiry dates). The app is built to plug into those when they exist.</p>
+    <h3 style="margin-top:16px">How we'd know it worked</h3><ul class="clean lime">${I.measures.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`;
+}
+
+/* ---------- preview (before starting) ---------- */
+function vPreview(){
+  const pv = UI.preview, total = pv.price*pv.months + pv.consult, perDay = total/(pv.months*30);
+  const tl = PHASES.slice(0,5).map(p => `<div class="tl-item"><span class="tl-dot"></span><details><summary><div><h3>${esc(p.name)}</h3><div class="tl-range">${esc(p.weeks)}</div></div><span class="chev">${IC.chev}</span></summary><div class="tl-body"><p class="small">${esc(p.summary)}</p></div></details></div>`).join("");
+  return `
+  <div class="page-head"><div class="eyebrow">Before you start</div><h1>What six months <span class="serif"><em>really</em></span> looks like</h1><p>Nobody likes surprises halfway through a treatment. Here's the honest shape of it, and what it will cost, before you buy anything.</p></div>
+  <div class="truths">
+    <div class="truth"><div class="n">2–10</div><b>weeks of possible shedding</b><p>Hair fall often gets worse before it gets better. It's common, and it usually settles.</p></div>
+    <div class="truth"><div class="n">4–6</div><b>months before you can judge</b><p>Progress is slow. Judge it with photos at fixed points, not by the mirror.</p></div>
+    <div class="truth"><div class="n">3–4</div><b>months to lose gains if you stop</b><p>Results usually need upkeep, so plan any exit with a doctor rather than just stopping.</p></div>
+  </div>
+  <section class="card" style="margin-top:14px">
+    <div class="card-head"><h2>What it will cost</h2></div>
+    <div class="form-grid two">
+      <label class="f"><span>Price per month</span><div class="rupee"><input class="input" type="number" min="0" step="50" value="${pv.price}" data-calc="price"></div><small>Use the price you see at checkout.</small></label>
+      <label class="f"><span>Paid consults (total, if any)</span><div class="rupee"><input class="input" type="number" min="0" step="50" value="${pv.consult}" data-calc="consult"></div></label>
+    </div>
+    <div class="cost-out" id="cost-out">${costOut(total, perDay, pv.months)}</div>
+  </section>
+  <section class="card"><h2>The six months, in five stages</h2><div class="tl" style="margin-top:16px">${tl}</div></section>
+  <section class="card tint flat" style="margin-top:14px"><div class="row between wrap"><div><h3>Ready to start?</h3><p class="small muted">Set up your plan and Steady takes it from there.</p></div><a class="btn btn-primary" href="${S.profile ? "#today" : "#setup"}">${S.profile ? "Back to my plan" : "Set up my plan"}</a></div></section>`;
+}
+function costOut(total, perDay, months){ return `<div class="hl"><div class="k">Full ${months}-month course</div><div class="v">${inr(total)}</div></div><div><div class="k">Per day</div><div class="v">${inr(perDay)}</div></div>`; }
+
+/* ---------- settings ---------- */
+function vSettings(){
+  const p = S.profile;
+  return `
+  <div class="page-head"><div class="eyebrow">Settings</div><h1>My <span class="serif"><em>plan</em></span></h1><p>Everything is stored only in this browser. There's no account and nothing is sent anywhere.</p></div>
+  <section class="card">
+    <dl class="kv"><dt>Started</dt><dd>${fmtY(p.startDate)}</dd><dt>Routine</dt><dd>${p.routine.map(i=>ITEMS[i].name).join(", ")}</dd><dt>Pack length</dt><dd>${p.packDays} days</dd><dt>Price per month</dt><dd>${inr(p.monthlyPrice)}</dd><dt>Reorder reminder</dt><dd>${p.buffer} days before running out</dd></dl>
+    <a class="btn btn-primary btn-sm" href="#setup" data-act="edit-setup" style="margin-top:16px">Edit plan</a>
+  </section>
+  <section class="card">
+    <h2>Data</h2>
+    <div class="row wrap" style="margin-top:12px">
+      ${S.demo ? `<button class="btn btn-sm btn-primary" data-act="start-own">Start my own plan</button>` : `<button class="btn btn-sm btn-ghost" data-act="load-demo">Load sample data</button>`}
+      <button class="btn btn-sm btn-danger" data-act="reset">Clear everything</button>
+    </div>
+    <p class="small muted" style="margin-top:10px">Loading sample data replaces what's here. Clearing deletes your plan, photos and notes from this device.</p>
+  </section>`;
+}
+
+/* =====================================================================
+   CHECK-IN SHEET
+   ===================================================================== */
+function mountSheet(){
+  let root = document.getElementById("sheet-root");
+  if (!root){ root = document.createElement("div"); root.id = "sheet-root"; document.body.appendChild(root); }
+  if (!UI.sheet){ root.innerHTML = ""; document.body.style.overflow = ""; return; }
+  document.body.style.overflow = "hidden";
+  const c = CHECKS.find(x => x.id === UI.sheet), st = checkStatus(c), d = UI.draft;
+  const slots = ANGLES.map(a => `<label class="photo-slot">${d.photos[a.id] ? `<img src="${d.photos[a.id]}" alt="${a.label}">` : `<span>＋<br>${a.label}</span>`}<span class="lbl">${a.label}</span><input type="file" accept="image/*" data-photo="${a.id}" aria-label="${a.label} photo"></label>`).join("");
+  root.innerHTML = `<div class="sheet-bg" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="${c.label} check-in">
+    <div class="sheet-head"><div><div class="eyebrow">Check-in · ${st.s==="done" ? "done " + fmt(S.checks[c.id].done) : "due " + fmt(st.due)}</div><h2 style="margin-top:4px;font-size:24px">${c.label}</h2></div><button class="icon-btn" data-act="close-sheet" aria-label="Close">✕</button></div>
+    <p class="muted small">${esc(c.why)}</p>
+    <div class="stack-lg" style="margin-top:18px">
+      <div><h3>Photos</h3><p class="small muted">Same spot, same light, dry hair. They stay on this device.</p><div class="photo-grid">${slots}</div></div>
+      ${c.id !== "w0" ? `<div><h3>Hair fall since your last check-in</h3><div class="seg" style="margin-top:8px">${[["less","Less"],["same","Same"],["more","More"]].map(([v,l])=>`<button type="button" class="${d.fall===v?"on":""}" data-act="set-fall" data-v="${v}">${l}</button>`).join("")}</div>${d.fall==="more" && ctx().phase.key==="p2" ? `<p class="small" style="margin-top:8px;color:var(--teal)">That's common in the shedding phase. We'll add it to your doctor questions.</p>` : ""}</div>` : ""}
+      <div><h3>Anything you've noticed?</h3><div class="chips" style="margin-top:8px">${EFFECTS.map(e=>`<button type="button" class="chip ${d.effects.includes(e.id)?"on":""}" data-act="toggle-effect" data-v="${e.id}">${e.label}</button>`).join("")}</div>
+        ${d.effects.some(e => EFFECTS.find(x=>x.id===e).urgent) ? `<div class="answer urgent"><p class="small"><b>Please don't wait on this.</b> Stop applying and get medical advice for dizziness, a fast heartbeat or swelling.</p></div>` : ""}</div>
+      <label class="f"><span>Notes (optional)</span><textarea class="input" data-note maxlength="300" placeholder="Anything worth telling your doctor">${esc(d.note)}</textarea></label>
+      <button class="btn btn-primary btn-block" data-act="save-check">Save check-in</button>
+    </div>
+  </div>`;
+}
+function openSheet(id){ const ex = S.checks[id]; UI.draft = ex ? JSON.parse(JSON.stringify(ex)) : { photos:{}, effects:[], fall:"", note:"" }; UI.draft.photos = UI.draft.photos || {}; UI.draft.effects = UI.draft.effects || []; UI.sheet = id; mountSheet(); }
+function closeSheet(){ UI.sheet = null; UI.draft = null; mountSheet(); }
+
+function compress(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const m = 640, s = Math.min(1, m/Math.max(img.width,img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s); cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url); res(cv.toDataURL("image/jpeg", .72)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    img.src = url;
+  });
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act;
+  if (el.tagName === "SELECT") return;
+  if (el.tagName === "A" && act !== "edit-setup") e.preventDefault();
+  const fn = ACTIONS[act]; if (fn) fn(el, e);
+});
+const ACTIONS = {
+  "load-demo": el => { S = demoState(); save(); UI.stopReason = null; toast("Sample data loaded: a customer in week 7"); const go = el.dataset.go || "#today"; if (location.hash === go) render(); else location.hash = go; },
+  "start-own": () => { if (!confirm("Clear the sample data and set up your own plan?")) return; S = blank(); save(); UI.setupDraft = null; location.hash = "#setup"; },
+  "reset": () => { if (!confirm("Delete your plan, photos and notes from this device? This can't be undone.")) return; S = blank(); save(); UI.setupDraft = null; location.hash = "#welcome"; },
+  "edit-setup": () => { UI.setupDraft = null; },
+  "setup-item": el => { const d = UI.setupDraft, id = el.dataset.id; d.routine = d.routine.includes(id) ? d.routine.filter(x=>x!==id) : [...d.routine, id]; syncSetupInputs(); rerender(); },
+  "tick": el => { const t = today(), id = el.dataset.id; S.log[t] = S.log[t] || {}; S.log[t][id] = !S.log[t][id]; save(); const all = dueItems(t).every(i => S.log[t][i]); rerender(); if (all && S.log[t][id]) toast("Routine done for today. Nice."); },
+  "open-check": el => openSheet(el.dataset.id),
+  "close-sheet": () => closeSheet(),
+  "set-fall": el => { UI.draft.fall = el.dataset.v; mountSheet(); },
+  "toggle-effect": el => { const v = el.dataset.v, d = UI.draft; d.effects = d.effects.includes(v) ? d.effects.filter(x=>x!==v) : [...d.effects, v]; mountSheet(); },
+  "save-check": () => { const id = UI.sheet, prev = S.checks[id]; S.checks[id] = { ...UI.draft, done: prev && prev.done ? prev.done : today() }; const ok = save(); closeSheet(); rerender(); if (ok) toast("Check-in saved"); },
+  "angle": el => { UI.compareAngle = el.dataset.v; rerender(); },
+  "copy": el => { const t = document.getElementById(el.dataset.target); copy(t ? t.innerText : ""); },
+  "toggle-advice": () => { UI.showAdviceForm = !UI.showAdviceForm; rerender(); },
+  "toggle-order": () => { UI.showOrderForm = !UI.showOrderForm; rerender(); },
+  "new-pack": () => { if (!confirm("Mark a new pack as opened today? This resets your days-left count.")) return; S.profile.packStart = today(); save(); rerender(); toast("New pack started"); },
+  "stop-reason": el => { UI.stopReason = el.dataset.v; rerender(); }
+};
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.matches("[data-photo]") && t.files && t.files[0]) {
+    try { UI.draft.photos[t.dataset.photo] = await compress(t.files[0]); mountSheet(); } catch(err) { toast("Couldn't read that image. Try another one."); }
+  }
+  if (t.matches('select[data-act="order-status"]')) {
+    const o = S.orders.find(x => x.id === t.dataset.id); if (o) { o.status = t.value; save(); rerender(); if (t.value === "delivered") toast("Delivered. Tap \"I've opened a new pack\" when you start it."); }
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches("[data-note]") && UI.draft) UI.draft.note = t.value;
+  if (t.matches("[data-calc]")) { UI.preview[t.dataset.calc] = Math.max(0, Number(t.value) || 0); const pv = UI.preview, total = pv.price*pv.months + pv.consult; const out = document.getElementById("cost-out"); if (out) out.innerHTML = costOut(total, total/(pv.months*30), pv.months); }
+});
+function syncSetupInputs(){ const f = document.querySelector('[data-form="setup"]'); if (!f) return; const d = UI.setupDraft; ["startDate","packDays","monthlyPrice","buffer","packStart"].forEach(n => { if (f.elements[n]) d[n] = f.elements[n].value; }); }
+document.addEventListener("submit", e => {
+  const f = e.target, kind = f.dataset.form; if (!kind) return; e.preventDefault();
+  const v = Object.fromEntries(new FormData(f).entries());
+  if (kind === "setup") {
+    syncSetupInputs(); const d = UI.setupDraft;
+    if (!d.routine.length) { toast("Pick at least one thing in your routine."); return; }
+    const wasNew = !S.profile;
+    S.profile = { startDate: v.startDate, routine: d.routine, packDays: Number(v.packDays), monthlyPrice: Number(v.monthlyPrice) || 0, buffer: Number(v.buffer), packStart: v.packStart || (S.profile && S.profile.packStart) || v.startDate };
+    if (wasNew) S.demo = false;
+    save(); UI.setupDraft = null; location.hash = "#today"; toast(wasNew ? "You're set. Start with your baseline check-in." : "Plan updated");
+  }
+  if (kind === "advice") { if (!v.text.trim()) return; S.advice.push({ date:v.date, who:v.who.trim(), text:v.text.trim() }); save(); UI.showAdviceForm = false; rerender(); toast("Saved to your record"); }
+  if (kind === "order") { if (v.promised < v.placed) { toast("The promised date can't be before the order date."); return; } S.orders.push({ id: "o"+Date.now(), placed:v.placed, promised:v.promised, item:v.item.trim() || "Refill pack", status:"placed" }); save(); UI.showOrderForm = false; rerender(); toast("Tracking. We'll flag it if it's late."); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && UI.sheet) closeSheet(); });
+window.addEventListener("hashchange", () => { UI.showOrderForm = false; UI.showAdviceForm = false; if (UI.sheet) { UI.sheet = null; UI.draft = null; mountSheet(); } render(); const { r, arg } = route(); if (arg) setTimeout(() => { const el = document.getElementById(r === "help" ? "help-detail" : arg); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 30); });
+
+function copy(text){
+  const done = () => toast("Copied");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback(){ const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch(e) { toast("Select the text and copy it manually"); } ta.remove(); }
+}
+let toastT;
+function toast(msg){ let t = document.querySelector(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); }
+
+/* =====================================================================
+   SAMPLE DATA (an invented example customer, not a real person)
+   ===================================================================== */
+function samplePhoto(angle, density, label){
+  let seed = angle.length * 31 + 7; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+  const cx = 120, cy = angle === "crown" ? 128 : 138, rx = angle === "temple" ? 70 : 82, ry = 78;
+  const dots = Array.from({length: density}, () => { const a = rnd()*Math.PI*2, r = Math.sqrt(rnd()); const x = cx + Math.cos(a)*r*(rx-12), y = cy + Math.sin(a)*r*(ry-12); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6+rnd()*1.6).toFixed(1)}" fill="#C8DEA0" opacity="${(.55+rnd()*.45).toFixed(2)}"/>`; }).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2C5C49"/><stop offset="1" stop-color="#142D28"/></radialGradient></defs><rect width="240" height="240" fill="url(#g)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#264036" stroke="#3B6352" stroke-width="1.5"/>${dots}<rect x="12" y="12" rx="11" width="${label.length*6.6+22}" height="22" fill="#F6F3EA" opacity=".92"/><text x="23" y="27" font-family="Inter,Arial" font-size="11.5" font-weight="600" fill="#142D28">${label}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function demoState(){
+  const t = today(), start = addDays(t, -46);
+  const s = { profile:{ startDate:start, routine:["solution","tablet","gummies","shampoo"], packDays:30, monthlyPrice:1500, buffer:7, packStart:addDays(t,-25) }, log:{}, checks:{}, advice:[], orders:[], demo:true };
+  const tmp = S; S = s;
+  let seed = 7; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+  for (let i = 46; i >= 1; i--) { const d = addDays(t, -i); const due = dueItems(d); s.log[d] = {}; due.forEach(id => { s.log[d][id] = i <= 4 ? true : rnd() > .13; }); }
+  s.log[t] = { tablet:true, gummies:true };
+  S = tmp;
+  s.checks.w0 = { done:start, fall:"", effects:[], note:"Thinning at the crown and temples.", photos:{ front:samplePhoto("front",150,"Sample · Day 1"), crown:samplePhoto("crown",110,"Sample · Day 1"), temple:samplePhoto("temple",120,"Sample · Day 1") } };
+  s.checks.w2 = { done:addDays(start,15), fall:"more", effects:["itch"], note:"Shedding more in the shower. Slight itching at night.", photos:{ front:samplePhoto("front",128,"Sample · Week 2"), crown:samplePhoto("crown",96,"Sample · Week 2"), temple:samplePhoto("temple",104,"Sample · Week 2") } };
+  s.advice = [
+    { date:addDays(start,3), who:"Doctor 1 (first consult)", text:"Start the routine as prescribed. Expect some shedding in the first 2–3 months." },
+    { date:addDays(start,17), who:"Doctor 2", text:"Mild itching is common. Apply on a fully dry scalp. Continue and review at week 6." }
+  ];
+  s.orders = [
+    { id:"o1", placed:addDays(start,-2), promised:addDays(start,2), item:"Hair fall kit, 1 month", status:"delivered" },
+    { id:"o2", placed:addDays(t,-12), promised:addDays(t,-4), item:"Refill pack, 1 month", status:"placed" }
+  ];
+  return s;
+}
+
+render();
+</script>
+</body>
+</html>
